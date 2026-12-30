@@ -129,7 +129,7 @@ Alternatively, add this to your `settings.json`:
 
 The extension automatically handles various import formats in your CSS files:
 
-- **Package imports** (from `node_modules`):
+- **Package imports** (from `node_modules` near the importing stylesheet, including nested projects, with a workspace-root fallback):
 
   ```css
   @import '@package-name/style.css';

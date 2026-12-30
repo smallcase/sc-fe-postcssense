@@ -87,24 +87,8 @@ export class CssClassesPanel {
       const result = await postcss([
         require('postcss-import')({
           root: workspaceFolder.uri.fsPath,
-          // This ensures we get the full resolved path for imports
-          resolve: (id: string, basedir: string) => {
-            // Check if the import is a package import (starts with @, ~ or doesn't start with .)
-            if (
-              id.startsWith('@') ||
-              id.startsWith('~') ||
-              !id.startsWith('.')
-            ) {
-              // Try to resolve from node_modules
-              return path.resolve(
-                workspaceFolder.uri.fsPath,
-                'node_modules',
-                id
-              );
-            }
-            // Otherwise, it's a relative import
-            return path.resolve(basedir, id);
-          },
+          // Resolve imports from each stylesheet, with a workspace fallback.
+          path: [path.join(workspaceFolder.uri.fsPath, 'node_modules')],
         }),
       ]).process(cssContent, {
         from: cssFilePath,
